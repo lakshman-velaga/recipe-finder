@@ -1,10 +1,23 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 
 import './styles/RecipeModal.css'
 
 const RecipeModal = ({recipe,onClose}) => {
 
-  if(!recipe) return null
+  const dialogRef = useRef(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    const trigger = document.activeElement
+    dialog.showModal()
+    return () => {
+      dialog.close()
+      trigger?.focus()
+    }
+  }, [recipe])
+
+  if (!recipe) return null
   
   const ingredients =[]
 
@@ -16,7 +29,7 @@ const RecipeModal = ({recipe,onClose}) => {
     const measure=recipe[`strMeasure${i}`]
 
     if(ingredient && ingredient.trim() !==""){
-      ingredients.push(`${measure ? measure:""}${ingredient}`.trim())
+      ingredients.push([measure?.trim(), ingredient.trim()].filter(Boolean).join(" "))
     } 
   }
 
@@ -30,11 +43,17 @@ const RecipeModal = ({recipe,onClose}) => {
   :[]
 
   return (
-    <div className='modal' onClick={onClose}>
+    <dialog
+      ref={dialogRef}
+      className="modal"
+      aria-labelledby="recipe-title"
+      onCancel={(event) => { event.preventDefault(); onClose() }}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose() }}
+    >
 
     <div className='modal-full' onClick={(e)=>e.stopPropagation()}>
 
-        <button className='close-btn' onClick={onClose}>
+        <button type='button' className='close-btn' aria-label='Close recipe' onClick={onClose}>
             x
         </button>
 
@@ -47,7 +66,7 @@ const RecipeModal = ({recipe,onClose}) => {
 
             <div className='modal-details'>
 
-                <h2>{recipe.strMeal}</h2>
+                <h2 id="recipe-title">{recipe.strMeal}</h2>
 
                 <p>
                     <strong>category:</strong>
@@ -94,7 +113,7 @@ const RecipeModal = ({recipe,onClose}) => {
 
         </div>
     </div>
-</div>
+</dialog>
   )
 }
 

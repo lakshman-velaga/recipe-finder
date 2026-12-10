@@ -9,7 +9,8 @@ A simple recipe search app built with React and Vite. Type a dish name, see matc
 - Recipe cards with image and name
 - Recipe details in a popup modal
 - Loading indicator while data is fetched
-- Handles empty results and errors without crashing
+- Shows a distinct empty state and lets the user retry failed requests
+- Recipe details support keyboard navigation and Escape to close
 - Responsive layout for mobile and desktop
 
 ## 🛠️ Built With

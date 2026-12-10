@@ -19,3 +19,16 @@ background: #2b2b2b;
     height: 180px;
     object-fit: cover;
 }
+
+.recipe-card {
+    border: 0;
+    padding: 0 0 0.75rem;
+    color: inherit;
+    font: inherit;
+}
+.recipe-card span {
+    display: block;
+}
+.recipe-name {
+    font-weight: bold;
+}
