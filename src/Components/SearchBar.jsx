@@ -21,6 +21,7 @@ const SearchBar = ({onSearch,onClear}) => {
     <form  onSubmit={handleSubmit} className='search-bar'>
       <input className='input' 
       type="text" 
+      aria-label="Search recipes"
       placeholder='Search for a Recipe...'
       value={query}
       onChange={(e)=>setQuery(e.target.value)} />
@@ -28,7 +29,7 @@ const SearchBar = ({onSearch,onClear}) => {
       <button type='submit' className='btn1'>Search</button>
 
       {
-        query && <button type='button' className='clear-btn' onClick={handleClear}>
+        query && <button type='button' className='clear-btn' aria-label='Clear search' onClick={handleClear}>
            x
             </button>
       }

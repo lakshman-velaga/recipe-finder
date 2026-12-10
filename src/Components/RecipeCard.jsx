@@ -3,11 +3,11 @@ import './styles/RecipeCard.css'
 
 const RecipeCard = ({recipe,selected}) => {
   return (
-    <div className='recipe-card' onClick={()=>selected(recipe)} >
+    <button type='button' className='recipe-card' onClick={()=>selected(recipe)}>
       <img src={recipe.strMealThumb} alt=''/>
-      <h3>{recipe.strMeal}</h3>
-      <p>{recipe.strCategory}</p>
-    </div>
+      <span className="recipe-name">{recipe.strMeal}</span>
+      <span>{recipe.strCategory}</span>
+    </button>
   )
 }
 

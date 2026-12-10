@@ -7,7 +7,7 @@ const App = () => {
 
   const [darkMode,SetDarkMode]=useState(false)
 
-  const[resetHome,setResetHome]=useState(false)
+  const[resetHome,setResetHome]=useState(0)
 
   
   const toggleDarkMode = ()=>{
@@ -18,7 +18,7 @@ const App = () => {
   }
 
   const handleHomeClick = () => {
-    setResetHome((prev) => !prev)
+    setResetHome((prev) => prev + 1)
   }
   return (
     <div>
